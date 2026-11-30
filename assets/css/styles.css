@@ -45,6 +45,7 @@
   --t-h2: clamp(2rem, 1.45rem + 1.7vw, 3rem);
   --t-h3: clamp(1.375rem, 1.2rem + 0.55vw, 1.75rem);
   --t-lede: clamp(1.25rem, 1.12rem + 0.45vw, 1.5rem);
+  --t-statement: clamp(1.1875rem, 1.08rem + 0.3vw, 1.3125rem);
   --t-body: 1.125rem;
   --t-small: 1rem;
   --t-label: 0.875rem;
@@ -288,7 +289,7 @@ html:not(.js) .theme-toggle, html:not(.js) .nav-toggle, html:not(.js) .copy-btn 
 @media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: clamp(3rem, 6vw, 7rem); align-items: start; } }
 .hero-intro { display: grid; gap: var(--s5); min-width: 0; }
 .hero h1 { font-size: var(--t-display); line-height: 0.96; letter-spacing: -0.035em; font-weight: 750; }
-.hero-role { margin-top: calc(-1 * var(--s3)); font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); line-height: 1.4; color: var(--v-ink-2); }
+.hero-role { margin-top: calc(-1 * var(--s3)); font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); line-height: 1.4; color: var(--v-ink-2); text-wrap: balance; }   /* where it takes two lines, the break falls after the lab, not before the city alone */
 .hero-lede { max-width: 36em; font-size: var(--t-lede); line-height: 1.5; color: var(--v-ink); }
 .hero-status { font-size: var(--t-small); color: var(--v-ink-2); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
@@ -480,6 +481,9 @@ html:not(.js) .theme-toggle, html:not(.js) .nav-toggle, html:not(.js) .copy-btn 
 .project-state { font-size: var(--t-small); color: var(--ink-2); }
 .project-state strong { color: var(--ink); font-weight: 700; }
 .project-formal { font-size: var(--t-small); color: var(--ink-3); font-style: italic; }
+/* What the project studies: one statement, a step below lede and in full ink, between the title
+   block and the facts. It is a statement of the science, not a question and not a list of methods. */
+.project-focus { max-width: 42rem; font-size: var(--t-statement); line-height: 1.5; color: var(--ink); }
 
 .facts { display: grid; gap: var(--s6) clamp(2rem, 4vw, 4.5rem); }
 @media (min-width: 900px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -781,7 +785,7 @@ html:not(.js) .loop-cap { display: none; }   /* it narrates the drawing */
 .lk { flex: none; overflow: visible; }
 /* About 80 characters a line. Any narrower and the caption takes another line beside the
    directions, which the sticky loop, sized to fit the window, would pay for with a smaller ring. */
-.loop-cap { max-width: 54ch; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-3); }
+.loop-cap { max-width: 54ch; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-3); text-wrap: pretty; }
 
 /* The drawing */
 .lp { display: block; width: 100%; height: auto; overflow: visible; }
@@ -930,7 +934,9 @@ html:not(.js) .loop-cap { display: none; }   /* it narrates the drawing */
 /* The heading sits 16px above its text, as every section's heading does; the grid's 48px stays
    between the blocks below it. */
 .about-main h2 + .prose { margin-top: calc(var(--s4) - var(--s7)); }
-.prose { display: grid; gap: 1.1em; max-width: var(--measure); font-size: var(--t-lede); line-height: 1.55; }
+/* Two paragraphs of biography: the statement size, as the project statements are, so the account
+   of the person is not set louder than the account of the research. */
+.prose { display: grid; gap: 1.1em; max-width: var(--measure); font-size: var(--t-statement); line-height: 1.55; }
 .facts-inline { display: grid; gap: var(--s5); max-width: var(--measure); }
 .facts-inline div { display: grid; gap: var(--s1); }
 .facts-inline dt { font-size: var(--t-small); font-weight: 700; color: var(--ink-2); }
@@ -1134,7 +1140,7 @@ html:not(.js) .signals { display: none; }   /* drawn by script; without it the e
   details::details-content { content-visibility: visible; block-size: auto; transition: none; }
   /* Page breaks: small blocks stay whole, and a heading, a label or a fold's title stays with what
      follows it. (A whole direction is not kept together: that would leave pages half empty.) */
-  .section-head, .stage-head, .facts > div, .xp, .pub, .stats, .loop, .direction-q { break-inside: avoid; }
+  .section-head, .stage-head, .project-focus, .facts > div, .xp, .pub, .stats, .loop, .direction-q { break-inside: avoid; }
   .xp:has(.xp-body > div) { break-inside: auto; }   /* the startup entry, five projects long, is nearly a page */
   .xp-body > div, .contact-grid { break-inside: avoid; }
   h2, h3, h4, h5, .direction-meta, .direction-q summary { break-after: avoid; }

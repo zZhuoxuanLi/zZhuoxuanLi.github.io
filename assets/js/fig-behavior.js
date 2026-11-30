@@ -1,8 +1,8 @@
 /* Figure: brain and behavior on one timeline (natural behavior)
    ------------------------------------------------------------------
    Ten made-up minutes of a hospital-room recording. A generated upper-body
-   pose gives the tracked wrist's speed; behavior labels and captions stand in
-   for a vision–language model; a speech envelope stands in for audio; six
+   pose gives the tracked wrist's speed; behavior labels and captions are
+   invented for the example; a speech envelope stands in for audio; six
    neural channels stand in for iEEG high-gamma activity. Two hand channels
    were built to follow the wrist, two speech channels to follow talking, one
    channel to rise during reading, and one is noise. The two controls are
@@ -278,7 +278,7 @@
 
     // Track titles say what each stream stands in for: every value here is generated.
     var tc = '#969696';
-    K.text(ctx, narrow ? 'Behavior labels, stand-in' : 'Behavior labels · stand-in for a vision–language model', 0, L.labels.y - 8, { color: tc, size: fs });
+    K.text(ctx, narrow ? 'Behavior labels, invented' : 'Behavior labels · invented for this example', 0, L.labels.y - 8, { color: tc, size: fs });
     K.text(ctx, narrow ? 'Wrist speed, generated pose' : 'Wrist speed · from the generated pose', 0, L.speed.y - 8, { color: tc, size: fs });
     K.text(ctx, narrow ? 'Speech envelope' : 'Speech · synthetic sound envelope', 0, L.audio.y - 8, { color: tc, size: fs });
     // The neural title notes the controls that are on; where the canvas is too narrow for the whole
@@ -460,8 +460,8 @@
 
   /* ---------- Readouts ---------- */
   var EXPLAIN = {
-    recorded: 'Every stream here is generated and lined up in time, the way the real framework lines up measured ones. While the person talks, the speech channels rise and the hand channels stay low; while they eat, the hand channels follow every lift of the wrist.',
-    removed: 'With what wrist movement explains removed, the hand channels go quiet, but the speech channels still rise while the person talks, and one other channel while they read. Activity left after accounting for movement is the kind of signal the project looks for.',
+    recorded: 'Every stream here is generated and lined up in time, the way the project synchronizes measured ones. While the person talks, the speech channels rise and the hand channels stay low; while they eat, the hand channels follow every lift of the wrist.',
+    removed: 'With what wrist movement explains removed, the hand channels go quiet, but the speech channels still rise while the person talks, and one other channel while they read. What is left is activity that wrist movement alone does not explain.',
     shifted: 'Shifted by three minutes, the neural streams no longer line up with the labels or the wrist. A real relationship should disappear under this control; if decoding still worked, it would point to slow drift or another artifact.'
   };
   function clock(i) {

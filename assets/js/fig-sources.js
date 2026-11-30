@@ -64,7 +64,7 @@
   };
   var METHOD_NOTE = {
     mne: 'Minimum-norm estimation picks the pattern with the least total activity that explains the recordings. Shallow sources need less activity to produce the same signal, so deep activity tends to be spread toward the surface.',
-    sbl: 'Sparse Bayesian learning lets the data switch most candidate sources off, which favors a compact explanation. This example has no noise and a perfect head model. Real recordings are much harder, which is what the benchmarks in my project test.'
+    sbl: 'Sparse Bayesian learning lets the data switch most candidate sources off, which favors a compact explanation. This example has no noise and a perfect head model. Real recordings are much harder, which is what the checks in my project test.'
   };
   var METHOD_NAME = { mne: 'Minimum-norm', sbl: 'Sparse Bayesian' };
 
