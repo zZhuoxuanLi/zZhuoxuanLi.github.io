@@ -63,7 +63,7 @@
     'fundus tilted': 'In the fundus the cortex curves around the bottom of the fold, so the source tilts. From this deep the array records only a faint pattern, partway between a split and a bump.'
   };
   var METHOD_NOTE = {
-    mne: 'Minimum-norm estimation picks the pattern with the least total activity that explains the recordings. Shallow sources need less activity to produce the same signal, so deep activity tends to be spread toward the surface.',
+    mne: 'Minimum-norm estimation picks the pattern with the least power, the smallest sum of squared source strengths, that explains the recordings. Shallow sources need less strength to produce the same signal, so deep activity tends to be spread toward the surface. Depth weighting, which this example leaves out, reduces that effect.',
     sbl: 'Sparse Bayesian learning lets the data switch most candidate sources off, which favors a compact explanation. This example has no noise and a perfect head model. Real recordings are much harder, which is what the checks in my project test.'
   };
   var METHOD_NAME = { mne: 'Minimum-norm', sbl: 'Sparse Bayesian' };
@@ -263,20 +263,23 @@
     ctx.beginPath(); polyline(ctx, white); ctx.strokeStyle = 'rgba(255, 210, 63, 0.9)'; ctx.stroke();
     ctx.beginPath(); polyline(ctx, pial); ctx.strokeStyle = 'rgba(255, 77, 61, 0.95)'; ctx.stroke();
 
-    // Labels and scale.
-    var lc = '#a0a0a0';
-    label(ctx, 'gyral crown', X(-12), Y(-4.3), 'center', lc, fs, W);
-    label(ctx, 'white matter', X(view.narrow ? 9.5 : 11.5), Y(-10.5), 'center', lc, fs, W);
-    label(ctx, 'sulcal wall', X(-3.8), Y(-11.2), 'right', lc, fs, W);
+    // Labels and scale. Beside the source the field is nearly as light as the letters, so the labels
+    // over tissue carry the halo.
+    var lc = '#ededed';
+    label(ctx, 'gyral crown', X(-12), Y(-4.3), 'center', lc, fs, W, true);
+    label(ctx, 'white matter', X(view.narrow ? 9.5 : 11.5), Y(-10.5), 'center', lc, fs, W, true);
+    label(ctx, 'sulcal wall', X(-3.8), Y(-11.2), 'right', lc, fs, W, true);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(X(-3.6) - 1, Y(-11.2) - 1, X(-2.2) - X(-3.6) + 2, 3);
     ctx.fillStyle = lc;
     ctx.fillRect(X(-3.6), Y(-11.2), X(-2.2) - X(-3.6), 1);
-    label(ctx, 'fundus', X(0), Y(-17.7), 'center', lc, fs, W);
+    label(ctx, 'fundus', X(0), Y(-17.7), 'center', lc, fs, W, true);
     var sbX = Math.max(X(view.narrow ? -12.5 : -17), 10), sbY = Y(-16.9);
     ctx.fillStyle = '#ededed';
     ctx.fillRect(sbX, sbY, 4 * k, 1.5);
     ctx.fillRect(sbX, sbY - 3, 1.5, 7);
     ctx.fillRect(sbX + 4 * k - 1.5, sbY - 3, 1.5, 7);
-    label(ctx, '4 mm', sbX + 2 * k, Y(-17.8), 'center', '#ededed', fs, W);
+    label(ctx, '4 mm', sbX + 2 * k, Y(-17.8), 'center', '#ededed', fs, W, true);
 
     // Electrode strip and contacts on an absolute scale: faint when the source is deep.
     var top = Y(ELEC_Y + 0.85), bottom = Y(ELEC_Y);

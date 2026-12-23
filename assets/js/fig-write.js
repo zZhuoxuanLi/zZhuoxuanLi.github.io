@@ -517,22 +517,24 @@
     drawDipoleField(v, c, m.p);
     drawContours(v, c);
     drawStrip(v, c);
-    var lc = '#a0a0a0';   // tissue labels, as in Fig. 1
+    var lc = '#ededed';   // labels over tissue carry the halo, as in Fig. 1
     label(c, 'electrodes, 4 mm apart', X(v, -18), Y(v, ELEC_Y + 1.75), 'left', lc, fs, W);
-    label(c, 'gyral crown', X(v, -12), Y(v, -4.3), 'center', lc, fs, W);
-    if (!v.narrow) label(c, 'white matter', X(v, 11.5), Y(v, -10.5), 'center', lc, fs, W);
-    label(c, 'sulcal wall', X(v, -3.8), Y(v, -11.2), 'right', lc, fs, W);
+    label(c, 'gyral crown', X(v, -12), Y(v, -4.3), 'center', lc, fs, W, true);
+    if (!v.narrow) label(c, 'white matter', X(v, 11.5), Y(v, -10.5), 'center', lc, fs, W, true);
+    label(c, 'sulcal wall', X(v, -3.8), Y(v, -11.2), 'right', lc, fs, W, true);
+    c.fillStyle = '#000';
+    c.fillRect(X(v, -3.6) - 1, Y(v, -11.2) - 1, X(v, -2.2) - X(v, -3.6) + 2, 3);
     c.fillStyle = lc;
     c.fillRect(X(v, -3.6), Y(v, -11.2), X(v, -2.2) - X(v, -3.6), 1);
-    label(c, 'fundus', X(v, 0), Y(v, -17.7), 'center', lc, fs, W);
+    label(c, 'fundus', X(v, 0), Y(v, -17.7), 'center', lc, fs, W, true);
     var sbX = Math.max(X(v, -17), 10), sbY = Y(v, -16.9);
     c.fillStyle = '#ededed';
     c.fillRect(sbX, sbY, 4 * k, 1.5);
     c.fillRect(sbX, sbY - 3, 1.5, 7);
     c.fillRect(sbX + 4 * k - 1.5, sbY - 3, 1.5, 7);
     // Under the bar, or beside it on phones, where 37 mm across leaves no room below.
-    if (v.narrow) label(c, '4 mm', sbX + 4 * k + 6, sbY + 1, 'left', '#ededed', fs, W);
-    else label(c, '4 mm', sbX + 2 * k, Y(v, -17.8), 'center', '#ededed', fs, W);
+    if (v.narrow) label(c, '4 mm', sbX + 4 * k + 6, sbY + 1, 'left', '#ededed', fs, W, true);
+    else label(c, '4 mm', sbX + 2 * k, Y(v, -17.8), 'center', '#ededed', fs, W, true);
     drawContacts(v, c, m.L, m.Lmax, false);
     drawCrosshair(v, c, m.p);
     ringPath(v, c, m.p);

@@ -7,6 +7,33 @@
    language; hot and cool are reserved for activity.
    ===================================================================== */
 
+/* ---------- Typefaces ----------
+   Served by Google Fonts. These are the rules its stylesheet returns, kept here because a linked
+   stylesheet holds the first paint until it arrives: with Google out of reach the page stayed
+   blank for 22 seconds. Now the text shows at once in the fallback fonts and changes over when
+   the files arrive. The second file of each pair is Latin; the first, for accented letters beyond
+   it, loads only if the page uses one. To refresh the addresses, open this one in Chrome on
+   Windows and copy the six rules again (a script gets fixed-weight .ttf files instead):
+   https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400&display=swap */
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaPNcYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGseiHn3qmpQ.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaPNcYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGseiJn3o.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP6cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGseiMhXSWUJ7iyGKiJPfJ9-Nw9TgvEQ.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP6cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGseiMhXSWUJ7iyGKiJPfJ9-N-9Tg.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/atkinsonhyperlegiblemono/v8/tss4AoFBci4C4gvhPXrt3wjT1MqSzhA4t7IIcncBiwKjhFyRHQ.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/atkinsonhyperlegiblemono/v8/tss4AoFBci4C4gvhPXrt3wjT1MqSzhA4t7IIcncBiwKthFw.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   /* Viewer (fixed in both themes) */
   --viewer: #000000;
@@ -661,6 +688,24 @@ details[open] > summary .pm::after { transform: rotate(0deg); }
 
 .controls { display: grid; gap: var(--s5) var(--s7); padding-top: var(--s5); border-top: 1px solid var(--chrome-rule); }
 @media (min-width: 900px) { .controls { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+/* Below 1000px the two views stack, and each control sits beside what it changes: the slider, which
+   moves both views, goes between them, and the option buttons go under the view they change. (In
+   Fig. 2 they change both, and sit under the sentence, the result to watch.) Below both views, the
+   buttons changed a picture that had scrolled off a phone's screen. In Figs. 1 and 3 the view they
+   change is the first of the two, so there it takes the second place. The boxes around the views
+   and the controls dissolve for this; the order of the controls stays as in the page. Without
+   scripts both stay hidden, hence .js. */
+@media (max-width: 999.98px) {
+  .js .stage .views, .js .stage .controls { display: contents; }
+  .js .stage .view:first-child { order: 1; }
+  .js .stage .controls > .control { order: 2; }
+  .js .stage .view:last-child { order: 3; }
+  .js .stage .controls > .control:last-child { order: 4; }
+  .js .stage .readouts { order: 5; }
+  .js .stage .stage-caption { order: 6; }
+  .js [data-fig="sources"] .view:first-child, .js [data-fig="behavior"] .view:first-child { order: 3; }
+  .js [data-fig="sources"] .view:last-child, .js [data-fig="behavior"] .view:last-child { order: 1; }
+}
 /* A control stretched to the height of the one beside it keeps its rows at their own heights, so
    options and their labels are no taller than they look. */
 .control { display: grid; align-content: start; gap: var(--s3); min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -1148,4 +1193,18 @@ html:not(.js) .signals { display: none; }   /* drawn by script; without it the e
   /* On paper the closing line sits closer to Fig. 4, so it ends the Directions pages instead of
      heading the next page alone. */
   .directions-close { margin-top: var(--s5); }
+  /* Chrome breaks pages badly inside a grid: it moves the grid to the next page whole, which left
+     pages nearly empty, or lets what follows it start too high and print over its end. So the grids
+     that hold long text are plain blocks here, with margins in place of their gaps. */
+  .stage-inner, .stage-inner > noscript, .about-main, .directions-list, .direction-body { display: block; }
+  .stage-inner > * + * { margin-top: var(--s5); }
+  .about-main > * + * { margin-top: var(--s7); }
+  .about-main h2 + .prose { margin-top: var(--s4); }
+  .about-main h2 { break-inside: avoid; }
+  .direction-body > * + * { margin-top: var(--s4); }
+  /* Prints leave backgrounds out unless told otherwise. A border thick enough to fill the circle
+     keeps the mark of a current project from printing as that of an earlier one. */
+  .direction .trace a[data-mark="current"]::before { border-width: 4px; }
 }
+/* The same for the experience list, once the paper is wide enough for its columns (landscape). */
+@media print and (min-width: 1000px) { .xp-list { display: block; } }

@@ -233,6 +233,9 @@
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
 
     var grid = el('g', { 'aria-hidden': 'true' }, svg);
+    // The row names go over every line, so their outline parts a line that crosses them (on narrow
+    // phones the line for today does, from January 2027).
+    var names = el('g', { 'aria-hidden': 'true' }, svg);
     // Years: a line at each January, and a label where there is room for one (every other year, or
     // fewer, once the axis is long for the width, and none that would run past the right edge).
     var yearPx = (x1 - x0) * 12 / (t1 - t0), step = 1;
@@ -246,13 +249,13 @@
       var ry = crisp(row.end) - 1;
       el('line', { class: 'sg-rule', x1: narrow ? 0 : x0, x2: W, y1: ry, y2: ry }, grid);
       if (narrow) {
-        text(grid, 'sg-row-name', 0, row.y + 15, row.name);
+        text(names, 'sg-row-name', 0, row.y + 15, row.name);
         // The sub-label follows the name if it fits; it is in each bar's name either way.
-        if (row.nameW + 8 + row.subW <= W) text(grid, 'sg-row-sub', row.nameW + 8, row.y + 15, row.sub);
+        if (row.nameW + 8 + row.subW <= W) text(names, 'sg-row-sub', row.nameW + 8, row.y + 15, row.sub);
       } else {
         var mid = row.y + BAR + (row.lanes - 1) * LANE / 2;
-        text(grid, 'sg-row-name', 0, mid - 5, row.name);
-        text(grid, 'sg-row-sub', 0, mid + 10, row.sub);
+        text(names, 'sg-row-name', 0, mid - 5, row.name);
+        text(names, 'sg-row-sub', 0, mid + 10, row.sub);
       }
     });
     // Today: a line in the contour colour, named over the rows.

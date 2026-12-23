@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zhuoxuan Li</title>
+<title>Zhuoxuan Li | Human brain recordings and brain–computer interfaces</title>
 <meta name="description" content="Zhuoxuan Li, clinical research coordinator in the Chang Lab at UCSF. Research with recordings from the human brain, to understand how it represents behavior and to build brain–computer interfaces.">
 <meta name="author" content="Zhuoxuan Li">
 
@@ -31,9 +31,8 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- The typefaces are served by Google Fonts; their @font-face rules open styles.css. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400&display=swap">
 <link rel="stylesheet" href="assets/css/styles.css">
 <noscript>
   <!-- Without JavaScript the slice shows a still image (assets/img/slice-still.jpg; not loaded otherwise),
@@ -189,7 +188,7 @@
         <dl class="facts">
           <div>
             <dt>Why it matters</dt>
-            <dd><abbr title="Electrocorticography">ECoG</abbr> arrays rest on the crowns of the folds; the superior temporal sulcus, Sylvian fissure and central sulcus run between those crowns. If their activity can be recovered, the same recordings would carry more information for decoding. Knowing how much of a surface recording comes from the folds is also basic to understanding what these electrodes measure.</dd>
+            <dd><abbr title="Electrocorticography">ECoG</abbr> arrays rest on the crowns of the folds; the superior temporal sulcus, Sylvian fissure and central sulcus run between those crowns. If their activity can be recovered, decoders could draw more from the same recordings. Knowing how much of a surface recording comes from the folds is also basic to understanding what these electrodes measure.</dd>
           </div>
           <div>
             <dt>Approach</dt>
@@ -214,7 +213,7 @@
             <h4 id="fig-title">What the electrode array records</h4>
             <p class="stage-tag">Toy model, synthetic data</p>
           </div>
-          <p class="stage-intro">Drag the source along the cortex or use the controls. The section shows the source and the electric potential around it; the map shows what a grid of contacts records from above.</p>
+          <p class="stage-intro">Drag the source in the section, or use the controls. The section shows the source and the electric potential around it; the map shows what a grid of contacts records from above.</p>
           <div class="views">
             <div class="view">
               <p class="view-title"><strong>Section</strong> through one fold</p>
@@ -309,11 +308,11 @@
           </div>
           <div>
             <dt>Approach</dt>
-            <dd>The system works offline: it turns ECoG recorded during attempted silent speech into text, for a clinical-trial participant with severe paralysis. It widens the spectral features, combines neural decoders into ensembles and refines the transcript with language models. Shuffled and duplicated features test whether the added features carry new information or only add inputs.</dd>
+            <dd>The system works offline: it turns ECoG recorded during attempted silent speech into text, for a clinical-trial participant with severe paralysis. It builds on a published decoder, widening its spectral band and replacing its recurrent network (a gated recurrent unit, or GRU) with a Conformer, which captures both local and long-range patterns in time. Decoders are combined into ensembles, and language models refine the transcript. Shuffled and duplicated features test whether the wider band carries new information.</dd>
           </div>
           <div>
             <dt>Where it stands</dt>
-            <dd>With a 1,024-word vocabulary, the system reached a median word error rate of 5.0% across 25 held-out sentence groups, against 24.0% for the reimplemented baseline, at an estimated 82&nbsp;words per minute. The result is offline and from one participant. <a href="#pub-sfn">Poster presented at Neuroscience 2026</a>.</dd>
+            <dd>With a 1,024-word vocabulary, the system reached a median word error rate of 5.0% across 25 held-out sentence groups, against 24.0% for the reimplemented baseline, at an estimated 82&nbsp;words per minute. The largest single improvement came from the Conformer decoder. The result is offline and from one participant. <a href="#pub-sfn">Poster presented at Neuroscience 2026</a>.</dd>
           </div>
           <div>
             <dt>My role</dt>
@@ -406,8 +405,8 @@
         <details class="more">
           <summary><span>Features, decoders, language models and people</span><span class="pm" aria-hidden="true"></span></summary>
           <div class="more-body">
-            <div><h4>Features</h4><p>For the baseline GRU decoder, widening the spectral band from 70–140&nbsp;Hz to 70–300&nbsp;Hz changed the median word error rate from 24.0% to 21.7%. Shuffled and duplicated features probed how much of the wider band is redundant.</p></div>
-            <div><h4>Decoders</h4><p>PyTorch pipelines compare CNN–GRU and Conformer decoders, and the system combines decoders into ensembles.</p></div>
+            <div><h4>Features</h4><p>For the baseline GRU decoder, widening the spectral band from 70–140&nbsp;Hz to 70–300&nbsp;Hz changed the median word error rate from 24.0% to 21.7%. On its own, that change was not statistically significant (p&nbsp;=&nbsp;0.065), although phoneme errors, measured before the n-gram language model, fell from 30.5% to 26.9% (p&nbsp;=&nbsp;0.037). Shuffled and duplicated features probed how much of the wider band is redundant.</p></div>
+            <div><h4>Decoders</h4><p>PyTorch pipelines compare CNN–GRU and Conformer decoders. With the wider band, tuning the GRU decoder’s design and training lowered its median word error rate from 21.7% to 16.0%. Putting a tuned Conformer in its place lowered it to 8.3%, the largest single improvement. Merging the outputs of ten Conformer decoders with a fine-tuned large language model gives the full system’s 5.0%.</p></div>
             <div><h4>Language-model refinement</h4><p>Five language models were benchmarked for refining transcripts. How to merge the decoders’ candidates was chosen by block-grouped cross-validation.</p></div>
             <div><h4>People</h4><p>Supervisors: David Moses and Edward F. Chang. Co-first author: Ekaterina Morozova. Co-author: Ankit Kumar.</p></div>
           </div>
@@ -465,7 +464,7 @@
               </div>
             </div>
             <div class="view">
-              <p class="view-title"><strong>Pose</strong> at that moment</p>
+              <p class="view-title"><strong>Pose</strong> at the chosen moment</p>
               <canvas class="pose-canvas" data-behavior-pose role="img" aria-label="Generated pose keypoints of a person sitting up in bed, joined into a skeleton, with the tracked wrist marked in yellow and the prop for the current behavior outlined and labeled."></canvas>
               <p class="pose-caption"><span class="sentence-key">Caption</span> <span data-out="caption">“The person talks with someone off camera.”</span></p>
             </div>
@@ -594,11 +593,11 @@
             </div>
             <h3>Reading more from the electrodes we already have</h3>
             <div class="direction-body">
-              <p>Surface arrays rest on the crowns of cortical folds, but much of the cortex for speech and movement lies inside the folds: the superior temporal sulcus and Sylvian fissure for speech, the central sulcus for the hand. I want to find out how much of that hidden activity can be recovered with models of each person’s anatomy, and whether that changes what decoders can do.</p>
+              <p>Surface arrays rest on the crowns of cortical folds, but much of the cortex for speech and movement lies inside the folds: the superior temporal sulcus and Sylvian fissure for hearing speech, the central sulcus for moving the tongue as well as the hand (<a href="https://doi.org/10.1038/s41593-023-01346-z">Jensen et al., 2023</a>). I want to find out how much of that hidden activity can be recovered with models of each person’s anatomy, and whether that changes what decoders can do.</p>
               <details class="direction-q" open data-questions>
                 <summary><span class="pm" aria-hidden="true"></span>Questions<span class="visually-hidden"> about reading</span></summary>
                 <ul>
-                  <li>Does activity recovered from inside the folds carry information a decoder can use, beyond what the surface contacts already record?</li>
+                  <li>Does activity recovered from inside the folds help a decoder more than the surface recordings do on their own?</li>
                   <li>Which frequency bands carry speech and movement information, once controls rule out the gain from simply adding inputs?</li>
                 </ul>
               </details>
@@ -652,12 +651,12 @@
             </div>
             <h3>Putting information back into the brain</h3>
             <div class="direction-body">
-              <p>A hand moved by a decoder still cannot feel what it holds. Stimulating sensory cortex can evoke touch felt in the hand, and stimulating visual cortex can evoke points of light, so an interface could send what its sensors detect back into the brain. This is a long-term goal, not current work. By reciprocity, the head model that says what a contact records also predicts where its stimulation current goes. How neurons respond to that field is the harder part, and the part I want to learn.</p>
+              <p>A person moving a prosthetic hand through a decoder cannot feel what it holds unless the interface sends touch back. Microelectrodes in sensory cortex can evoke sensations felt in the person’s own hand, and for one person with tetraplegia, that feedback halved the median time on a clinical test with a robotic arm (<a href="https://doi.org/10.1126/science.abd0380">Flesher et al., 2021</a>). Stimulating visual cortex can evoke points of light. Sending what an interface’s sensors detect back into the brain is a long-term goal for me, not current work. By reciprocity, the head model that says what a contact records also predicts where its stimulation current goes. How neurons respond to that field is the harder part, and the part I want to learn.</p>
               <details class="direction-q" open data-questions>
                 <summary><span class="pm" aria-hidden="true"></span>Questions<span class="visually-hidden"> about writing</span></summary>
                 <ul>
                   <li>How should what a prosthetic hand senses be encoded as stimulation, so that it is felt as touch and helps with grasping?</li>
-                  <li>Can one device record and stimulate in the same loop, without the stimulation corrupting what the decoder reads?</li>
+                  <li>How can a device keep decoding while it stimulates, without the stimulation corrupting the recording?</li>
                   <li>Can models of individual anatomy aim stimulation at cortex inside a sulcus?</li>
                 </ul>
               </details>
@@ -844,7 +843,7 @@
             <figcaption class="signals-cap">Each bar is a role below, on the row of the signal that role involved; filled bars are current.</figcaption>
           </figure>
           <ol class="xp-list">
-            <li class="xp" id="exp-crc" data-signal="intracranial behavior" data-from="2026-07" data-to="now" data-short="UCSF, now">
+            <li class="xp" id="exp-crc" data-signal="intracranial behavior" data-from="2026-07" data-to="now" data-short="UCSF">
               <p class="xp-date">Jul 2026 – present</p>
               <div class="xp-main">
                 <h4 class="xp-role">Clinical Research Coordinator</h4>
@@ -1006,7 +1005,7 @@
     <p>© 2026 Zhuoxuan Li</p>
     <p>Figures on this site are schematic or synthetic illustrations, not research data.</p>
     <!-- Update this date when you edit the site. -->
-    <p>Updated November 2026</p>
+    <p>Updated December 2026</p>
   </div>
 </footer>
 

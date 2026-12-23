@@ -556,7 +556,9 @@
   alignInputs.forEach(function (input) { input.checked = input.value === state.align; });
   if (layout()) draw();
   update(false);
-  K.onResize(fig.querySelector('.views'), function () { if (layout()) draw(); });
+  // The box around both views: .views has none of its own below 1000px, and one view can keep its
+  // width while the other changes.
+  K.onResize(fig.querySelector('.stage-inner'), function () { if (layout()) draw(); });
   // Chromium restores the controls after load, just before pageshow.
   window.addEventListener('pageshow', function () {
     if (applyControls()) { cancelGlide(); update(false); requestRender(); }
