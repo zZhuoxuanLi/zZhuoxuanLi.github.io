@@ -547,7 +547,9 @@ details[open] > summary .pm::after { transform: rotate(0deg); }
 }
 
 /* ---------- Figure stage (always viewer black) ---------- */
-.stage { margin-block: var(--s4); background: var(--viewer); color: var(--v-ink); border-block: 1px solid var(--chrome-rule); }
+/* Clipped at the sides: when a phone is turned back upright, Fig. 4's handles keep their place in the
+   wider view for a moment, and Chrome would widen the whole page to hold them. */
+.stage { margin-block: var(--s4); overflow-x: clip; background: var(--viewer); color: var(--v-ink); border-block: 1px solid var(--chrome-rule); }
 .stage a { text-decoration-color: var(--v-yellow); }
 .stage-inner { display: grid; gap: var(--s5); padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
 /* Each explorable figure's number, for references across the page (Fig. 4's caption names Fig. 1),
@@ -1208,3 +1210,13 @@ html:not(.js) .signals { display: none; }   /* drawn by script; without it the e
 }
 /* The same for the experience list, once the paper is wide enough for its columns (landscape). */
 @media print and (min-width: 1000px) { .xp-list { display: block; } }
+/* And for the folded details and the manuscripts on upright paper, and for each direction on paper
+   turned sideways; the other way round they fill the pages better as they are. */
+@media print and (max-width: 899.98px) {
+  .more-body, .pubs { display: block; }
+  .more-body > * + * { margin-top: var(--s5); }
+}
+@media print and (orientation: landscape) {
+  .direction { display: block; }
+  .direction-meta ~ * { margin-top: var(--s4); }
+}

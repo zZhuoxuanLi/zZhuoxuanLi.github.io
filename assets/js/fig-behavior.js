@@ -392,7 +392,7 @@
     var props = {
       tray: { a: [-0.52, -0.37], b: [0.52, -0.31], label: [0.6, -0.31] },
       table: { a: [0.86, -0.72], b: [1.34, -0.64], label: [0.86, -0.92], cup: [1.06, -0.86, 0.12, 0.14] },
-      phone: { a: [-0.11, -1.0], b: [0.11, -0.66], label: [0.2, -0.82] }
+      phone: { a: [-0.11, -1.0], b: [0.11, -0.66], label: [-0.2, -1.0] }   // just above it, clear of the shoulders and arms
     };
     var prop = props[p.prop];
     if (prop) {
